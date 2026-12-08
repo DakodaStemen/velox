@@ -1292,7 +1292,7 @@ private slots:
     QVERIFY(names.contains("Playback"));
     QList<PaletteItem> items;
     for (const auto &entry : w.menuActions)
-      items.append({entry.first->text().remove('&'), entry.second, {}});
+      items.append(PaletteItem{entry.first->text().remove('&'), entry.second, {}});
     auto *dialog = new PaletteDialog("x", &w);
     dialog->setItems(items);
     dialog->setFilter("playb");
