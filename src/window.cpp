@@ -310,7 +310,7 @@ qint64 Window::recoveryPid(const QString &fileName) {
 }
 
 Window::Window(bool test, bool sharedInstance)
-    : testing(test), shared(sharedInstance), settings(configPath("settings.ini"), QSettings::IniFormat) {
+    : shared(sharedInstance), testing(test), settings(configPath("settings.ini"), QSettings::IniFormat) {
   setWindowTitle("Velox");
   resize(1300, 850);
   setAcceptDrops(true);

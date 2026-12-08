@@ -1292,7 +1292,7 @@ private slots:
     QVERIFY(names.contains("Playback"));
     QList<PaletteItem> items;
     for (const auto &entry : w.menuActions)
-      items.append({entry.first->text().remove('&'), entry.second, {}});
+      items.append(PaletteItem{entry.first->text().remove('&'), entry.second, {}});
     auto *dialog = new PaletteDialog("x", &w);
     dialog->setItems(items);
     dialog->setFilter("playb");
@@ -1335,7 +1335,7 @@ private slots:
     QVERIFY(d.mkpath("src/sub"));
     QVERIFY(d.mkpath(".git/objects"));
     QVERIFY(d.mkpath("node_modules/x"));
-    for (const QString &f : {"a.txt", "src/b.cpp", "src/sub/c.h", ".git/objects/z",
+    for (const QString f : {"a.txt", "src/b.cpp", "src/sub/c.h", ".git/objects/z",
                              "node_modules/x/y.js"}) {
       QFile file(d.filePath(f));
       QVERIFY(file.open(QIODevice::WriteOnly));
