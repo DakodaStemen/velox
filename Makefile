@@ -26,7 +26,7 @@ lint:
 	scripts/check-version.sh
 	PYTHONDONTWRITEBYTECODE=1 python3 -I -m py_compile scripts/check-hardening.py
 	shellcheck --severity=error $(SH_FILES)
-	@if command -v npx >/dev/null; then npx -y markdownlint-cli2 "**/*.md"; else echo "skip markdownlint: npx not found"; fi
+	@if command -v npx >/dev/null; then npx -y markdownlint-cli2@0.24.2 "**/*.md"; else echo "skip markdownlint: npx not found"; fi
 
 build:
 	./build.sh

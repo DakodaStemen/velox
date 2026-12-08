@@ -39,6 +39,8 @@ jobs:
         run: pacman -Syu --noconfirm --needed base-devel ${{ matrix.packages }} desktop-file-utils appstream git
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check version consistency
         run: scripts/check-version.sh
@@ -78,6 +80,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -99,6 +103,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install build dependencies
         run: |
@@ -143,6 +149,8 @@ jobs:
             arch: clang_64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Qt
         uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
@@ -236,7 +244,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: npx -y markdownlint-cli2 "**/*.md"
+        with:
+          persist-credentials: false
+      - run: npx -y markdownlint-cli2@0.24.2 "**/*.md"
 
   scripts:
     name: Script tests and shellcheck
@@ -244,5 +254,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: tests/scripts_test.sh
       - run: shellcheck --severity=error build.sh run.sh scripts/*.sh packaging/appimage/build-appimage.sh

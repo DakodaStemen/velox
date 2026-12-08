@@ -19,6 +19,8 @@ jobs:
       QMAKE: /usr/lib/qt6/bin/qmake6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install dependencies
         run: |
@@ -32,11 +34,16 @@ jobs:
           QT=6 SELFTEST=0 PREFIX=/usr JOBS=$(nproc) ./build.sh
           make -C build/app INSTALL_ROOT="$PWD/AppDir" install
 
+      # Pinned releases verified by SHA-256 (the `continuous` builds are unversioned).
       - name: Fetch linuxdeploy and its Qt plugin
         run: |
           base=https://github.com/linuxdeploy
-          wget -q "$base/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage"
-          wget -q "$base/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage"
+          wget -q "$base/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-x86_64.AppImage"
+          wget -q "$base/linuxdeploy-plugin-qt/releases/download/1-alpha-20250213-1/linuxdeploy-plugin-qt-x86_64.AppImage"
+          sha256sum -c <<'SUMS'
+          c20cd71e3a4e3b80c3483cef793cda3f4e990aca14014d23c544ca3ce1270b4d  linuxdeploy-x86_64.AppImage
+          15106be885c1c48a021198e7e1e9a48ce9d02a86dd0a1848f00bdbf3c1c92724  linuxdeploy-plugin-qt-x86_64.AppImage
+          SUMS
           chmod +x linuxdeploy-*.AppImage
 
       - name: Create the AppImage

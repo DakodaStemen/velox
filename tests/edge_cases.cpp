@@ -1335,7 +1335,7 @@ private slots:
     QVERIFY(d.mkpath("src/sub"));
     QVERIFY(d.mkpath(".git/objects"));
     QVERIFY(d.mkpath("node_modules/x"));
-    for (const QString &f : {"a.txt", "src/b.cpp", "src/sub/c.h", ".git/objects/z",
+    for (const QString f : {"a.txt", "src/b.cpp", "src/sub/c.h", ".git/objects/z",
                              "node_modules/x/y.js"}) {
       QFile file(d.filePath(f));
       QVERIFY(file.open(QIODevice::WriteOnly));
