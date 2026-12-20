@@ -11,3 +11,4 @@ vendor/*/bin/*
 packaging/src/
 packaging/pkg/
 packaging/*.pkg.tar.*
+build-*/

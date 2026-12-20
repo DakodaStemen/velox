@@ -120,6 +120,16 @@ More detail in [docs/architecture.md](docs/architecture.md).
 
 ## Building from source
 
+With CMake (3.21 or newer; Qt 5.15 or Qt 6, Qt 6 preferred when both are installed):
+
+```sh
+cmake -S . -B build-cmake -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cmake --parallel
+QT_QPA_PLATFORM=offscreen ctest --test-dir build-cmake --output-on-failure
+```
+
+Or with qmake:
+
 ```sh
 ./build.sh                                 # Scintilla, Lexilla and the application (QT=6 for Qt 6)
 SANITIZE=1 ./build.sh                      # with AddressSanitizer and UBSan, for testing
